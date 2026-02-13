@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ENCG Agadir - École Nationale de Commerce et de Gestion</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#f4f7fb;
+    color:#333;
+}
+
+/* ===== HEADER ===== */
+header{
+    position:fixed;
+    width:100%;
+    background:rgba(0, 21, 143, 0.95);
+    padding:15px 0;
+    z-index:1000;
+}
+
+.container{
+    width:90%;
+    margin:auto;
+}
+
+.nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.nav h1{
+    color:#fff;
+    font-size:22px;
+}
+
+.nav ul{
+    list-style:none;
+    display:flex;
+}
+
+.nav ul li{
+    margin-left:20px;
+}
+
+.nav ul li a{
+    color:white;
+    text-decoration:none;
+    font-weight:500;
+    transition:0.3s;
+}
+
+.nav ul li a:hover{
+    color:#ffcc00;
+}
+
+/* ===== HERO ===== */
+.hero{
+    height:100vh;
+    background:linear-gradient(rgba(0,34,68,0.7),rgba(0,34,68,0.7)),
+    url("https://images.unsplash.com/photo-1509062522246-3755977927d7") center/cover;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    color:rgb(255, 255, 255);
+    padding:20px;
+}
+
+.hero h2{
+    font-size:50px;
+    animation:fadeIn 2s ease-in-out;
+}
+
+.hero p{
+    margin-top:20px;
+    font-size:20px;
+    animation:fadeIn 3s ease-in-out;
+}
+
+.btn{
+    display:inline-block;
+    margin-top:30px;
+    padding:12px 25px;
+    background:#ffcc00;
+    color:#002244;
+    font-weight:600;
+    border-radius:30px;
+    text-decoration:none;
+    transition:0.4s;
+}
+
+.btn:hover{
+    background:white;
+}
+
+/* ===== SECTIONS ===== */
+section{
+    padding:100px 0;
+}
+
+section h2{
+    text-align:center;
+    margin-bottom:40px;
+    font-size:32px;
+    color:#ffffff;
+    position:relative;
+}
+
+section h2::after{
+    content:'';
+    width:60px;
+    height:4px;
+    background:#ffcc00;
+    display:block;
+    margin:10px auto;
+}
+
+/* ===== ABOUT ===== */
+.about{
+    background:rgb(172, 223, 243);
+    text-align:center;
+    padding:60px;
+    border-radius:15px;
+    box-shadow:0 10px 30px rgba(250, 249, 249, 0.205);
+}
+
+/* ===== PROGRAMS ===== */
+.cards{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:30px;
+}
+
+.card{
+    background:rgb(172, 223, 243);
+    width:300px;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 8px 20px rgba(0, 0, 0, 0.144);
+    transition:0.4s;
+    text-align:center;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+}
+
+.card img{
+    width:100%;
+    border-radius:10px;
+    margin-bottom:15px;
+}
+
+/* ===== CONTACT ===== */
+.contact{
+    background:linear-gradient(135deg,#002244,#004080);
+    color:white;
+    text-align:center;
+    padding:60px;
+    border-radius:15px;
+}
+
+/* ===== FOOTER ===== */
+footer{
+    background:#001a33;
+    color:white;
+    text-align:center;
+    padding:20px;
+}
+
+/* ===== ANIMATION ===== */
+@keyframes fadeIn{
+    from{opacity:0; transform:translateY(30px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+@media(max-width:768px){
+    .cards{
+        flex-direction:column;
+        align-items:center;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="container nav">
+        <h1>ENCG Agadir</h1>
+        <ul>
+            <li><a href="#home">Accueil</a></li>
+            <li><a href="#about">À propos</a></li>
+            <li><a href="#programmes">Programmes</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul><li><a href="#" onclick="openLogin()">Espace Étudiant</a></li>
+<div id="registerForm">
+  <input type="text" id="regUsername" placeholder="Nom d'utilisateur">
+  <input type="password" id="regPassword" placeholder="Mot de passe">
+  <button onclick="register()">S'inscrire</button>
+</div>
+<div id="loginForm">
+  <input type="text" id="loginUsername" placeholder="Nom d'utilisateur">
+  <input type="password" id="loginPassword" placeholder="Mot de passe">
+  <button onclick="login()">Se connecter</button>
+</div>
+
+    </div>
+    <button id="toggleTheme" class="btn-modern" style="margin-left:20px;">🌙 / ☀️</button>
+</header>
+
+<section class="hero" id="home">
+    <div>
+        <h2>École Nationale de Commerce et de Gestion - Agadir</h2>
+        <p>Former les leaders de demain en management et commerce international(DUMPING).</p>
+        <a href="#programmes" class="btn">Découvrir nos formations</a>
+    </div>
+</section>
+
+<section id="about">
+    <div class="container">
+        <h2>À propos de l'ENCG Agadir</h2>
+        <div class="about">
+            <p>
+                L’ENCG Agadir est un établissement public d’enseignement supérieur relevant de 
+                l’Université Ibn Zohr. Elle offre une formation d’excellence en gestion, 
+                commerce, finance et marketing afin de préparer les étudiants aux exigences 
+                du marché national et international.
+            </p>
+        </div>
+    </div>
+</section>
+
+<section id="programmes">
+    <div class="container">
+        <h2>Nos Programmes</h2>
+        <div class="cards">
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f" alt="">
+                <h3>Finance & Comptabilité</h3>
+                <p>Formation approfondie en gestion financière, audit et analyse comptable.</p>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c" alt="">
+                <h3>Marketing & Commerce</h3>
+                <p>Stratégies marketing modernes, commerce international et digital.</p>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d" alt="">
+                <h3>Gestion des Entreprises</h3>
+                <p>Management stratégique, entrepreneuriat et leadership.</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section id="contact">
+    <div class="container">
+        <h2>Contact</h2>
+        <div class="contact">
+            <p><strong>Adresse :</strong> ENCG Agadir, Université Ibn Zohr, Agadir, Maroc</p>
+            <p><strong>Email :</strong> contact@encg-agadir.ma</p>
+            <p><strong>Téléphone :</strong> +212 5 28 22 20 01</p>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 ENCG Agadir - Tous droits réservés (ABDESSAMAD TAYSIR S4)</p>
+</footer>
+<!-- ===== LOGIN MODAL ===== -->
+<div id="loginModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.7); justify-content:center; align-items:center; z-index:2000;">
+    <div style="background:white; padding:30px; border-radius:15px; width:350px; text-align:center; position:relative;">
+        <h2 style="margin-bottom:20px;">Espace Étudiant</h2>
+        
+        <input type="email" id="email" placeholder="Email"
+            style="width:100%; padding:10px; margin-bottom:15px; border-radius:8px; border:1px solid #ccc;">
+        
+        <input type="password" id="password" placeholder="Mot de passe"
+            style="width:100%; padding:10px; margin-bottom:15px; border-radius:8px; border:1px solid #ccc;">
+        
+        <button onclick="login()" 
+            style="width:100%; padding:10px; background:#002244; color:white; border:none; border-radius:8px; cursor:pointer;">
+            Se connecter
+        </button>
+
+        <p id="error" style="color:red; margin-top:10px;"></p>
+
+        <button onclick="closeLogin()" 
+            style="margin-top:15px; background:none; border:none; color:#002244; cursor:pointer;">
+            Fermer
+        </button>
+    </div>
+</div>
+
+<!-- ===== STUDENT DASHBOARD ===== -->
+<section id="dashboard" style="display:none; padding:120px 20px;">
+    <div class="glass fade-in" style="max-width:900px; margin:auto; text-align:center;">
+     <div class="dashboard-header">
+    <img src="image/im.jpeg" alt="Photo Étudiant" class="student-img">
+    
+</div>
+   
+        <h2>Bienvenue Étudiant ENCG 🎓</h2>
+        <p id="studentEmail"></p>
+
+        <hr style="margin:20px 0; border:1px solid rgba(255,255,255,0.2);">
+
+        <div style="display:flex; justify-content:space-around; flex-wrap:wrap; gap:20px;">
+
+            <div class="glass" style="width:250px;">
+                <h3>Filière</h3>
+                <p>Gestion Financière</p>
+            </div>
+
+            <div class="glass" style="width:250px;">
+                <h3>Année</h3>
+                <p>3ème année</p>
+            </div>
+
+            <div class="glass" style="width:250px;">
+                <h3>Moyenne</h3>
+                <p>14.85 / 20</p>
+            </div>
+<h3 style="margin-top:30px;">Tableau des Notes</h3>
+<table class="grades-table">
+    <thead>
+        <tr>
+            <th>Matière</th>
+            <th>Note</th>
+            <th>Résultat</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr><td>Mathématiques</td><td>15.5</td><td>V</td></tr>
+        <tr><td>Finance</td><td>14</td><td>V</td></tr>
+        <tr><td>Marketing</td><td>16</td><td>V</td></tr>
+        <tr><td>Anglais</td><td>9</td><td>RATT</td></tr>
+    </tbody>
+</table>
+
+        </div>
+
+        <button onclick="logout()" class="btn-modern" style="margin-top:30px;">
+            Se Déconnecter
+        </button>
+
+    </div>
+    <h3 style="margin-top:30px;">Emploi du Temps</h3>
+<table class="schedule-table">
+    <thead>
+        <tr>
+            <th>Heure</th>
+            <th>Lundi</th>
+            <th>Mardi</th>
+            <th>Mercredi</th>
+            <th>Jeudi</th>
+            <th>Vendredi</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>08:00-10:00</td>
+            <td>Mathématiques</td>
+            <td>Finance</td>
+            <td>Marketing</td>
+            <td>Anglais</td>
+            <td>Marketing</td>
+        </tr>
+        <tr>
+            <td>10:00-12:00</td>
+            <td>Finance</td>
+            <td>Mathématiques</td>
+            <td>Anglais</td>
+            <td>Finance</td>
+            <td>Marketing</td>
+        </tr>
+    </tbody>
+</table>
+
+</section>
+
+
+<script>
+function openLogin(){
+    document.getElementById("loginModal").style.display = "flex";
+}
+
+function closeLogin(){
+    document.getElementById("loginModal").style.display = "none";
+}
+
+function login(){
+    var email = document.getElementById("email").value;
+    var password = document.getElementById("password").value;
+
+    if(email === "student@encg.ma" && password === "123456"){
+        document.getElementById("loginModal").style.display = "none";
+        document.getElementById("dashboard").style.display = "block";
+        window.scrollTo(0, document.getElementById("dashboard").offsetTop);
+    } else {
+        document.getElementById("error").innerText = "Email ou mot de passe incorrect";
+    }
+}
+
+function logout(){
+    document.getElementById("dashboard").style.display = "none";
+    alert("Déconnexion réussie !");
+}
+</script>
+
+<script src="0101/script.js"></script>
+<head>
+    <meta charset="UTF-8">
+    <title>ENCG Agadir</title>
+    <link rel="stylesheet" href="0101/style.css">
+</head>
+<!-- Chatbox AI -->
+<div id="chatBox" class="glass" style="position:fixed; bottom:20px; right:20px; width:300px; padding:15px;">
+    <h4>Assistant AI</h4>
+    <div id="messages" style="height:200px; overflow-y:auto; margin-bottom:10px;"></div>
+    <input type="text" id="userInput" placeholder="Posez une question..." style="width:70%;">
+    <button onclick="sendMessage()">Envoyer</button>
+</div>
+
+</body>
+</html>
